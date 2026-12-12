@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oath: New Foundations — A Traveler's Pocket Guide</title>
+  <meta name="description" content="A Traveler's Pocket Guide to Oath: New Foundations. Read this quick concept guide before game night so your table can jump straight into the story." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Oath: New Foundations — A Traveler's Pocket Guide" />
+  <meta property="og:description" content="Your field guide to the customs, currency, and people of the realm—so when you sit down to play, you already speak the language." />
+  <meta property="og:image" content="./kyle-ferrin-art/oath_on_table_full.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-abyss: #261E35;
+      --bg-royal: #342848;
+      --bg-card-dark: #403258;
+      --bg-parchment: #F8F2E4;
+      --bg-parchment-alt: #EFE5CE;
+      --text-ink: #1C1724;
+      --text-ink-muted: #52475E;
+      --text-cream: #F7F1E3;
+      --text-cream-muted: #D5CAE6;
+      --accent-gold: #D4A438;
+      --accent-gold-bright: #F2C65A;
+      --accent-crimson: #B83B2A;
+      --accent-chancellor: #6C3B9E;
+      --suit-order: #4A72B2;
+      --suit-arcane: #8A4F9E;
+      --suit-discord: #B83B2A;
+      --suit-hearth: #D97A2B;
+      --suit-beast: #8C201B;
+      --suit-nomad: #46A275;
+      --border-gold: #8C6D32;
+      --border-ink: #52416E;
+      --font-display: "Cinzel Decorative", Georgia, serif;
+      --font-serif: "EB Garamond", Georgia, serif;
+      --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --max-w: 1280px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-abyss);
+      color: var(--text-cream);
+      font-family: var(--font-serif);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold-bright);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    /* 6-Suit Top Ribbon */
+    .suit-ribbon {
+      display: flex;
+      width: 100%;
+      height: 6px;
+    }
+    .suit-ribbon > span { flex: 1; }
+    .suit-ribbon .s-order { background: var(--suit-order); }
+    .suit-ribbon .s-arcane { background: var(--suit-arcane); }
+    .suit-ribbon .s-discord { background: var(--suit-discord); }
+    .suit-ribbon .s-hearth { background: var(--suit-hearth); }
+    .suit-ribbon .s-beast { background: var(--suit-beast); }
+    .suit-ribbon .s-nomad { background: var(--suit-nomad); }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(38, 30, 53, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .chancellor-seal {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent-chancellor);
+      border: 2px solid var(--accent-gold);
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold-bright);
+      font-size: 18px;
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.8vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-cream-muted);
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--accent-gold-bright);
+    }
+
+    /* Buttons */
+    .shader-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1.5px solid var(--accent-gold-bright);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      text-align: center;
+      background: linear-gradient(135deg, #B56E18, #D4A438 50%, #FFE38E);
+      color: var(--text-ink);
+    }
+    .shader-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .shader-btn.btn-sm {
+      padding: 8px 14px;
+      font-size: 11px;
+    }
+
+    /* Section Bands */
+    .band {
+      position: relative;
+      padding-block: clamp(44px, 6vw, 76px);
+      border-bottom: 2px solid var(--border-gold);
+      background-size: cover;
+      background-position: center;
+    }
+    .band-dark { color: var(--text-cream); }
+    .band-parchment { color: var(--text-ink); }
+
+    .band-hero {
+      background-image:
+        linear-gradient(180deg, rgba(38, 30, 53, 0.90) 0%, rgba(52, 40, 72, 0.84) 55%, rgba(38, 30, 53, 0.92) 100%),
+        url("./kyle-ferrin-art/site_painted_towers.png");
+    }
+    .band-roles {
+      background-image:
+        linear-gradient(rgba(248, 242, 228, 0.90), rgba(248, 242, 228, 0.90)),
+        url("./kyle-ferrin-art/site_golden_valley.png");
+    }
+    .band-economy {
+      background-image:
+        linear-gradient(rgba(38, 30, 53, 0.88), rgba(38, 30, 53, 0.88)),
+        url("./kyle-ferrin-art/site_fair_isle.png");
+    }
+    .band-turn {
+      background-image:
+        linear-gradient(rgba(248, 242, 228, 0.90), rgba(248, 242, 228, 0.90)),
+        url("./kyle-ferrin-art/site_riverbank.png");
+    }
+    .band-conflict {
+      background-image:
+        linear-gradient(rgba(38, 30, 53, 0.88), rgba(38, 30, 53, 0.88)),
+        url("./kyle-ferrin-art/site_green_shore.png");
+    }
+    .band-legacies {
+      background-image:
+        linear-gradient(rgba(248, 242, 228, 0.90), rgba(248, 242, 228, 0.90)),
+        url("./kyle-ferrin-art/site_golden_valley.png");
+    }
+    .band-tableaid {
+      background-image:
+        linear-gradient(rgba(52, 40, 72, 0.90), rgba(38, 30, 53, 0.92)),
+        url("./kyle-ferrin-art/site_painted_towers.png");
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .eyebrow-gold { color: var(--accent-gold-bright); }
+    .eyebrow-crimson { color: var(--accent-crimson); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 3.2vw, 36px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .band-dark .section-title { color: var(--text-cream); }
+    .band-parchment .section-title { color: var(--text-ink); }
+
+    .section-lead {
+      font-size: clamp(18px, 2vw, 21px);
+      max-width: 78ch;
+      margin: 0 0 28px;
+    }
+    .band-dark .section-lead { color: var(--text-cream-muted); }
+    .band-parchment .section-lead { color: var(--text-ink-muted); }
+
+    .sub-heading {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.2vw, 24px);
+      margin: 36px 0 14px;
+      letter-spacing: 0.04em;
+    }
+    .band-dark .sub-heading { color: var(--accent-gold-bright); }
+    .band-parchment .sub-heading { color: var(--accent-crimson); }
+
+    /* Pocket Guide Callout */
+    .guide-callout {
+      background: rgba(248, 242, 228, 0.09);
+      border: 1.5px solid var(--accent-gold);
+      border-left: 5px solid var(--accent-gold-bright);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 0 0 24px;
+    }
+    .guide-callout strong {
+      color: var(--accent-gold-bright);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .guide-callout p {
+      margin: 0;
+      font-size: 19px;
+      color: var(--text-cream);
+    }
+
+    /* Hero Layout: Text + Large Full-Table Showcase */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 46px);
+      line-height: 1.1;
+      margin: 0 0 16px;
+      color: var(--text-cream);
+    }
+    .hero-top-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .pillar-mini {
+      background: rgba(38, 30, 53, 0.84);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .pillar-mini h3 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--accent-gold-bright);
+      margin: 0 0 6px;
+    }
+    .pillar-mini p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-cream-muted);
+    }
+    .triptych-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .triptych-item {
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-card-dark);
+      cursor: zoom-in;
+    }
+    .triptych-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .triptych-item span {
+      display: block;
+      padding: 5px 8px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-cream);
+    }
+    .hero-full-table {
+      width: 100%;
+    }
+    .photo-frame {
+      background: var(--bg-abyss);
+      border: 2px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      cursor: zoom-in;
+      transition: transform 0.18s ease;
+    }
+    .photo-frame:hover {
+      transform: translateY(-2px);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .photo-caption {
+      padding: 9px 14px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--text-cream-muted);
+      background: rgba(28, 23, 36, 0.94);
+      border-top: 1px solid rgba(140, 109, 50, 0.45);
+    }
+
+    /* Card Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+    .card-parchment {
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(28, 23, 36, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-dark {
+      background: rgba(38, 30, 53, 0.88);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-exile { background: #2D6B8E; color: #fff; }
+    .badge-chancellor { background: var(--accent-chancellor); color: #fff; }
+    .badge-citizen { background: #6C3B9E; color: #F2C65A; border: 1px solid #F2C65A; }
+    .badge-gold { background: var(--accent-gold); color: var(--text-ink); }
+    .badge-crimson { background: var(--accent-crimson); color: #fff; }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin: 0;
+    }
+    .band-parchment .card-title { color: var(--text-ink); }
+    .band-dark .card-title { color: var(--accent-gold-bright); }
+
+    .card-text {
+      margin: 0;
+      font-size: 17px;
+    }
+    .band-parchment .card-text { color: var(--text-ink-muted); }
+    .band-dark .card-text { color: var(--text-cream-muted); }
+
+    .card-img-box {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #4A3222;
+      cursor: zoom-in;
+    }
+    .card-img-box.wood-bg,
+    .card-img-box.tall,
+    .wood-bg {
+      background-color: #4A3222;
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 224, 178, 0.03) 0px,
+          rgba(255, 224, 178, 0.03) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          88deg,
+          rgba(20, 10, 4, 0.14) 0px,
+          rgba(20, 10, 4, 0.14) 3px,
+          transparent 3px,
+          transparent 14px
+        ),
+        linear-gradient(135deg, #5A3B27 0%, #3E2719 52%, #4E3321 100%);
+    }
+    .card-img-box img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .card-img-box.tall img {
+      height: 260px;
+      padding: 10px;
+      object-fit: contain;
+    }
+
+    /* Blue Citizen Flipped Board Mockup */
+    .citizen-board-mock {
+      height: 190px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #8C6D32;
+      background: linear-gradient(135deg, #4B2A73 0%, #2C4F6E 100%);
+      color: #F7F1E3;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 10px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .citizen-board-mock .cb-left {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .citizen-board-mock .cb-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #F2C65A;
+      margin-bottom: 4px;
+    }
+    .citizen-board-mock .cb-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background: rgba(242, 198, 90, 0.2);
+      border: 1px solid #F2C65A;
+      color: #F2C65A;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .citizen-board-mock .cb-art {
+      height: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 198, 90, 0.55);
+      position: relative;
+    }
+    .citizen-board-mock .cb-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 82% 42%;
+      filter: hue-rotate(25deg) saturate(1.1);
+    }
+    .citizen-board-mock .cb-stamp {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(75, 42, 115, 0.92);
+      border: 1px solid #F2C65A;
+      color: #F2C65A;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Oath Intro Row with Oathkeeper & Successor Example */
+    .oath-intro-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+    }
+    .oath-intro-row p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-ink-muted);
+    }
+    .oath-intro-row strong {
+      color: var(--text-ink);
+    }
+
+    /* Horizontal Vision Card Component */
+    .vision-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-parchment);
+      border: 2px solid var(--border-gold);
+    }
+    .cardbacks-and-vision {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cardbacks-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+    .cardback-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cardback-item img {
+      width: 100%;
+      aspect-ratio: 5 / 7;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      cursor: zoom-in;
+    }
+    .cardback-item span {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-ink-muted);
+    }
+
+    /* Authentic Horizontal Vision Card */
+    .vision-card-horiz {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      border: 2.5px solid #2D6B8E;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #F4EFE2;
+      box-shadow: 0 8px 20px rgba(28, 23, 36, 0.16);
+      text-align: left;
+    }
+    .vision-card-horiz .vh-art {
+      position: relative;
+      min-height: 145px;
+      background: #1C2E3A;
+    }
+    .vision-card-horiz .vh-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vision-card-horiz .vh-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .vision-card-horiz .vh-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2D6B8E;
+    }
+    .vision-card-horiz .vh-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--text-ink);
+      margin: 0;
+    }
+    .vision-card-horiz .vh-rule {
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--text-ink);
+      margin: 0;
+    }
+
+    /* Callout Strips */
+    .callout-box {
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-top: 24px;
+      border: 1.5px solid var(--border-gold);
+    }
+    .band-parchment .callout-box {
+      background: var(--bg-parchment-alt);
+      color: var(--text-ink);
+    }
+    .band-dark .callout-box {
+      background: rgba(64, 50, 88, 0.72);
+      color: var(--text-cream);
+    }
+    .callout-box h4 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+    .band-parchment .callout-box h4 { color: var(--accent-crimson); }
+    .band-dark .callout-box h4 { color: var(--accent-gold-bright); }
+    .callout-box p { margin: 0; font-size: 17px; }
+
+    /* Suit Chips */
+    .suit-card {
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      background: rgba(38, 30, 53, 0.9);
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .suit-card img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+    .suit-card h4 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      margin: 0;
+      color: var(--text-cream);
+    }
+    .suit-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-cream-muted);
+    }
+
+    /* Turn Steps */
+    .turn-step {
+      position: relative;
+      padding-top: 28px;
+    }
+    .step-num {
+      position: absolute;
+      top: -14px;
+      left: 18px;
+      background: var(--accent-crimson);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-gold-bright);
+    }
+    .action-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 16px;
+    }
+    .action-list li strong {
+      color: var(--text-ink);
+      font-family: var(--font-ui);
+      font-size: 14px;
+    }
+
+    /* Foundation Flip Comparison (Same Foundation: IV Gold vs Red) */
+    .foundation-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .foundation-card-wrap {
+      text-align: center;
+    }
+    .foundation-card-wrap img.f-img {
+      max-height: 390px;
+      margin-inline: auto;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      cursor: zoom-in;
+    }
+    .foundation-card-wrap span.f-cap {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ink-muted);
+    }
+    /* Styled Red-side Twin for Foundation IV: Teeming World */
+    .foundation-red-card {
+      width: 252px;
+      min-height: 390px;
+      margin-inline: auto;
+      background: #E7DFC8;
+      border: 10px solid #D3B89E;
+      outline: 2px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #1C1724;
+      position: relative;
+    }
+    .foundation-red-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 2px dashed #A75C53;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .foundation-red-card .fr-num {
+      width: 34px;
+      height: 34px;
+      background: #B3776E;
+      color: #1C1724;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 34px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .foundation-red-card .fr-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.25;
+      border-bottom: 1.5px solid #1C1724;
+      padding-bottom: 6px;
+      margin: 0 0 12px;
+      width: 100%;
+    }
+    .foundation-red-card p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.38;
+      text-align: left;
+    }
+    .flip-arrow {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--accent-crimson);
+      text-align: center;
+    }
+
+    /* Annotated Full-Table Reference Map */
+    .annotated-wrap {
+      position: relative;
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #140f1d;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .annotated-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      color: #fff;
+      border: 2px solid var(--accent-gold-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .map-pin:hover,
+    .map-pin.active {
+      transform: translate(-50%, -50%) scale(1.2);
+      background: var(--accent-gold-bright);
+      color: var(--text-ink);
+      z-index: 5;
+    }
+    .map-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 18px;
+      background: rgba(28, 23, 36, 0.88);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-md);
+    }
+    .legend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-cream-muted);
+    }
+    .legend-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      color: #fff;
+      border: 1px solid var(--accent-gold-bright);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+    .legend-item strong {
+      color: var(--accent-gold-bright);
+      font-family: var(--font-ui);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1B1526;
+      padding-block: 36px;
+      border-top: 2px solid var(--border-gold);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-credits {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-cream-muted);
+    }
+    .footer-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-cream-muted);
+    }
+    .footer-sources a {
+      color: var(--accent-gold-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-sources a:hover {
+      color: #fff;
+    }
+    .footer-tag {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 13, 26, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-panel {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-abyss);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-royal);
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--accent-gold-bright);
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-cream);
+    }
+    .modal-media-img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      background: #140f1d;
+    }
+
+    @media (max-width: 980px) {
+      .hero-top-split,
+      .oath-intro-row,
+      .vision-panel,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .foundation-pair,
+      .map-legend {
+        grid-template-columns: 1fr;
+      }
+      .grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero-pillars {
+        grid-template-columns: 1fr;
+      }
+      .flip-arrow {
+        transform: rotate(90deg);
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .grid-6 { grid-template-columns: repeat(2, 1fr); }
+      .vision-card-horiz { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="suit-ribbon" aria-hidden="true">
+    <span class="s-order"></span>
+    <span class="s-arcane"></span>
+    <span class="s-discord"></span>
+    <span class="s-hearth"></span>
+    <span class="s-beast"></span>
+    <span class="s-nomad"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="chancellor-seal" aria-hidden="true">♛</div>
+        <div class="brand-titles">
+          <span class="brand-title">OATH: NEW FOUNDATIONS</span>
+          <span class="brand-sub">A TRAVELER'S POCKET GUIDE TO THE REALM</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Pocket Guide Sections">
+        <a class="nav-link" href="#why-play">Why Play</a>
+        <a class="nav-link" href="#roles-victory">Roles &amp; Victory</a>
+        <a class="nav-link" href="#realm-economy">Realm &amp; Economy</a>
+        <a class="nav-link" href="#your-turn">Your Turn</a>
+        <a class="nav-link" href="#conflict">Conflict</a>
+        <a class="nav-link" href="#legacies">Legacies</a>
+        <a class="nav-link" href="#table-aids">Table Map</a>
+        <a class="shader-btn btn-sm" href="./index.html">← Era Invite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 0 & 1: POCKET GUIDE FRAMING + LARGE FULL-TABLE OVERVIEW -->
+    <section id="why-play" class="band band-dark band-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow-gold">FIELD GUIDE &amp; QUICK-START CONCEPT OVERVIEW</p>
+        <h1 class="hero-title">A TRAVELER'S POCKET GUIDE TO THE REALM</h1>
+
+        <div class="hero-top-split">
+          <div>
+            <div class="guide-callout">
+              <strong>What Is This Pocket Guide?</strong>
+              <p>
+                Think of this like a traveler's pocket guide for a country you're about to visit. You don't need to memorize a single rule here—just get a feel for the local customs, the currency, and the politics. After a quick read, anyone can learn the game quickly at the table and jump straight into playing.
+              </p>
+            </div>
+
+            <p class="section-lead" style="margin-bottom:0;">
+              Why players love this game: <em>Oath: New Foundations</em> isn't about grinding a dry math puzzle or constant backstabbing. It's a shared storybook engine built for <strong>big surprise plot twists</strong>, <strong>favorite Advisors and Relics</strong> reappearing session after session, and watching a colorful world evolve around <strong>everyone's choices</strong>.
+            </p>
+
+            <div class="hero-pillars">
+              <div class="pillar-mini">
+                <h3>Surprise Story Moments</h3>
+                <p>Pull off dramatic reveals—secret Visions, sudden alliances, and wild card combos you set in motion.</p>
+              </div>
+              <div class="pillar-mini">
+                <h3>Familiar Faces Return</h3>
+                <p>Favorite Advisors and Relics stick around in the deck and re-enter play across future games.</p>
+              </div>
+              <div class="pillar-mini">
+                <h3>Steady, Evolving World</h3>
+                <p>Huge variety of sites and cards, yet only small changes carry over each game—keeping the realm familiar yet alive.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="triptych-row">
+              <div class="triptych-item" data-lightbox-img="./kyle-ferrin-art/buried-giant/storyteller.webp" data-lightbox-title="Storyteller — Advisor Card">
+                <img src="./kyle-ferrin-art/buried-giant/storyteller.webp" alt="Storyteller card from Buried Giant Card Library" />
+                <span>Storyteller</span>
+              </div>
+              <div class="triptych-item" data-lightbox-img="./kyle-ferrin-art/buried-giant/wayside_inn.webp" data-lightbox-title="Wayside Inn — Denizen Card">
+                <img src="./kyle-ferrin-art/buried-giant/wayside_inn.webp" alt="Wayside Inn card from Buried Giant Card Library" />
+                <span>Wayside Inn</span>
+              </div>
+              <div class="triptych-item" data-lightbox-img="./kyle-ferrin-art/buried-giant/oracular_pig_nf.webp" data-lightbox-title="Oracular Pig — Relic">
+                <img src="./kyle-ferrin-art/buried-giant/oracular_pig_nf.webp" alt="Oracular Pig relic card from Buried Giant Card Library" />
+                <span>Oracular Pig</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-full-table">
+          <div class="photo-frame" data-lightbox-img="./kyle-ferrin-art/oath_on_table_full.jpg" data-lightbox-title="The Full Oath Table — Regions, Sites, Suit Banks &amp; Player Boards">
+            <img src="./kyle-ferrin-art/oath_on_table_full.jpg" alt="Full Oath game board, player boards, and components laid out on a wooden table" />
+            <div class="photo-caption">The full realm on the table (click to enlarge). You'll find this same view annotated at the bottom of the guide once you know the pieces!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ROLES & HOW YOU WIN -->
+    <section id="roles-victory" class="band band-parchment band-roles">
+      <div class="container">
+        <p class="eyebrow eyebrow-crimson">CHAPTER I · WHO YOU ARE &amp; HOW THE GAME ENDS</p>
+        <h2 class="section-title">EXILES, THE CHANCELLOR &amp; CITIZENS</h2>
+        <p class="section-lead">
+          Every game pits an entrenched Empire against ambitious outsiders. Most of the time, most players at the table will be <strong>Exiles</strong>—while whoever won the <em>previous</em> game sits on the throne as the <strong>Chancellor</strong>.
+        </p>
+
+        <div class="grid-3">
+          <article class="card-parchment">
+            <span class="card-badge badge-exile">1 · Most Players, Most of the Time</span>
+            <h3 class="card-title">The Exiles</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/exile_board.jpg" data-lightbox-title="Blue Exile Player Board">
+              <img src="./kyle-ferrin-art/pocket-guide/exile_board.jpg" alt="Blue Exile player board with warbands and Revealed Vision slot" />
+            </div>
+            <p class="card-text">
+              Wanderers outside the Empire. Exiles win by <strong>seizing the Chancellor's Oath</strong> (becoming the Usurper) or by drawing and fulfilling a secret <strong>Vision</strong> card.
+            </p>
+          </article>
+
+          <article class="card-parchment">
+            <span class="card-badge badge-chancellor">2 · Winner of the Last Game</span>
+            <h3 class="card-title">The Chancellor</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/chancellor_board.jpg" data-lightbox-title="Chancellor Player Board &amp; Imperial Reliquary">
+              <img src="./kyle-ferrin-art/pocket-guide/chancellor_board.jpg" alt="Purple Chancellor board with Grand Scepter and Oathkeeper token" />
+            </div>
+            <p class="card-text">
+              Rules the Empire and starts with the <strong>Oathkeeper</strong> title and Imperial Reliquary. Wins if the Empire still holds the Oath when the game clock runs out.
+            </p>
+          </article>
+
+          <article class="card-parchment">
+            <span class="card-badge badge-citizen">3 · Optional Alliance</span>
+            <h3 class="card-title">The Citizens</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/citizen_board_mtm.png" data-lightbox-title="Exile Board &amp; Flipped Citizen Board">
+              <img src="./kyle-ferrin-art/pocket-guide/citizen_board_mtm.png" alt="Exile player board in front of its purple Citizen reverse side" />
+            </div>
+            <p class="card-text">
+              If an Exile and the Chancellor strike a deal, the Exile flips their board to the <strong>Citizen</strong> side—joining the Empire, sharing Imperial perks, and pursuing the <strong>Successor</strong> goal.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">The Four Oaths, Successor &amp; Visions</h3>
+        <div class="oath-intro-row">
+          <p>
+            Each game has one active <strong>Oath / Successor card</strong> on the table. The <strong>Chancellor</strong> tries to defend the top half (the Oath); <strong>Citizens</strong>, if there are any, can steal the win by fulfilling the bottom half (the Successor goal); and <strong>Exiles</strong> can either seize that Oath or <strong>have a Vision</strong> by drawing one from the World Deck.
+          </p>
+          <div class="card-img-box wood-bg" data-lightbox-img="./kyle-ferrin-art/buried-giant/oath_supremacy_nf.webp" data-lightbox-title="Example: Oathkeeper of Supremacy &amp; Successor Card">
+            <img src="./kyle-ferrin-art/buried-giant/oath_supremacy_nf.webp" style="height:290px; padding:10px; object-fit:contain;" alt="Full Oathkeeper of Supremacy and Successor to the Chancellor card" />
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card-parchment">
+            <span class="card-badge badge-gold">Oath of Supremacy</span>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/supremacy_zoom.jpg" data-lightbox-title="Oath of Supremacy — Rule the Most Sites">
+              <img src="./kyle-ferrin-art/pocket-guide/supremacy_zoom.jpg" alt="Zoomed-in map showing blue pawn, warbands, and dice across multiple sites" />
+            </div>
+            <p class="card-text"><strong>Rule the most sites</strong> on the map with your warbands.</p>
+          </article>
+
+          <article class="card-parchment">
+            <span class="card-badge badge-gold">Oath of the People</span>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/banner_peoples_favor_nf.webp" data-lightbox-title="Banner of the People's Favor">
+              <img src="./kyle-ferrin-art/buried-giant/banner_peoples_favor_nf.webp" style="height:210px; object-fit:cover;" alt="Banner of the People's Favor card" />
+            </div>
+            <p class="card-text"><strong>Hold the People's Favor</strong> banner when the game ends.</p>
+          </article>
+
+          <article class="card-parchment">
+            <span class="card-badge badge-gold">Oath of Devotion</span>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/banner_darkest_secret_nf.webp" data-lightbox-title="Banner of the Darkest Secret">
+              <img src="./kyle-ferrin-art/buried-giant/banner_darkest_secret_nf.webp" style="height:210px; object-fit:cover;" alt="Banner of the Darkest Secret card" />
+            </div>
+            <p class="card-text"><strong>Hold the Darkest Secret</strong> banner when the game ends.</p>
+          </article>
+
+          <article class="card-parchment">
+            <span class="card-badge badge-gold">Oath of Protection</span>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/relics_row.jpg" data-lightbox-title="Oath of Protection — Most Relics &amp; Banners">
+              <img src="./kyle-ferrin-art/pocket-guide/relics_row.jpg" alt="Row of Relics in the Imperial Reliquary" />
+            </div>
+            <p class="card-text"><strong>Hold the most Relics &amp; Banners</strong> combined.</p>
+          </article>
+        </div>
+
+        <!-- Visions & Card Backs -->
+        <div class="vision-panel">
+          <div>
+            <span class="card-badge badge-exile" style="margin-bottom: 8px;">Secret Exile Victory · Visions</span>
+            <h3 class="card-title" style="font-size: 22px; margin-bottom: 8px;">"Having a Vision"</h3>
+            <p class="card-text" style="margin-bottom: 12px;">
+              Hidden inside the World Deck are <strong>5 Vision cards</strong>. When you draw one, its distinct card back tips off the table that you just had a Vision—but <strong>which Vision you drew stays secret</strong> for much of the game! You can reveal it later to claim a sudden, dramatic alternative victory.
+            </p>
+            <p class="card-text" style="font-size:15px;">
+              <strong>The Game Clock (Rounds 5–8):</strong> Starting at the end of Round 5, the Chancellor rolls a die to see if the game ends right there (with a hard finish at Round 8).
+            </p>
+          </div>
+
+          <div class="cardbacks-and-vision">
+            <div class="cardbacks-row">
+              <div class="cardback-item">
+                <img src="./kyle-ferrin-art/pocket-guide/cardback_world.png" alt="Normal World Deck card back" data-lightbox-img="./kyle-ferrin-art/pocket-guide/cardback_world.png" data-lightbox-title="Normal World Deck Card Back" />
+                <span>Normal Card Back</span>
+              </div>
+              <div class="cardback-item">
+                <img src="./kyle-ferrin-art/pocket-guide/cardback_vision.png" alt="Vision card back" data-lightbox-img="./kyle-ferrin-art/pocket-guide/cardback_vision.png" data-lightbox-title="Vision Card Back (Distinct!)" />
+                <span>Vision Card Back</span>
+              </div>
+            </div>
+
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" data-lightbox-title="Vision of Rebellion (Oath: New Foundations)">
+              <img src="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" style="height:auto; object-fit:cover;" alt="Official Vision of Rebellion horizontal card" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE REALM & ECONOMY -->
+    <section id="realm-economy" class="band band-dark band-economy">
+      <div class="container">
+        <p class="eyebrow eyebrow-gold">CHAPTER II · THE MAP, CURRENCIES &amp; SUITS</p>
+        <h2 class="section-title">THE REALM &amp; ITS ECONOMY</h2>
+        <p class="section-lead">
+          The map is divided into three regions—the lush <strong>Cradle</strong>, the settled <strong>Provinces</strong>, and the wild <strong>Hinterland</strong>—each made of Sites where players travel, recruit, and play cards.
+        </p>
+
+        <div class="grid-4">
+          <article class="card-dark">
+            <h3 class="card-title">Secrets (Mana)</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/oath_first_view.jpg" data-lightbox-title="Secret Books — Reusable Mana">
+              <img src="./kyle-ferrin-art/oath_first_view.jpg" alt="Turquoise Secret book tokens on the Oath map" />
+            </div>
+            <p class="card-text">
+              Secrets act like <strong>mana</strong> for special card powers. Most of the time, any Secrets you spend <strong>come right back to you</strong> at the end of your turn!
+            </p>
+          </article>
+
+          <article class="card-dark">
+            <h3 class="card-title">Favor (Gold)</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/all_suit_banks.jpg" data-lightbox-title="Faction / Suit Favor Banks Along the Bottom of the Mat">
+              <img src="./kyle-ferrin-art/pocket-guide/all_suit_banks.jpg" alt="Row of six Faction Favor Banks with gold coins along the bottom of the board" />
+            </div>
+            <p class="card-text">
+              Favor acts like <strong>gold</strong>. Unlike Secrets, Favor flows in and out of each <strong>Faction/Suit's Bank</strong> throughout the game as players trade, bribe, and buy.
+            </p>
+          </article>
+
+          <article class="card-dark">
+            <h3 class="card-title">Warbands &amp; Supply</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/exile_full_supply.jpg" data-lightbox-title="Supply Track: Fewer Troops = More Actions">
+              <img src="./kyle-ferrin-art/pocket-guide/exile_full_supply.jpg" alt="Player board with warband reserve along the top and Supply track at the bottom" />
+            </div>
+            <p class="card-text">
+              <strong>The Push-Pull:</strong> Supply fuels your actions each turn. The <strong>bigger your deployed army</strong> on the map, the <strong>fewer actions</strong> you get each turn!
+            </p>
+          </article>
+
+          <article class="card-dark">
+            <h3 class="card-title">Sites &amp; Denizens</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/site_denizen_relic.jpg" data-lightbox-title="Site Card with Adjacent Denizen &amp; Relic">
+              <img src="./kyle-ferrin-art/pocket-guide/site_denizen_relic.jpg" alt="Ancient City site card with Tome Guardians denizen and a Relic next to it" />
+            </div>
+            <p class="card-text">
+              Sites hold local <strong>Denizens</strong> (cards you can trade with or use) and <strong>Relics</strong>, and determine how hard a region is to travel through or defend.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">The Six Suits &amp; Matching Synergy</h3>
+        <p class="section-lead" style="margin-bottom: 18px;">
+          Every Denizen and Advisor belongs to one of six Suits. <strong>Matching your Advisors' suits</strong> to the Denizens you interact with unlocks extra bonuses—and ties directly into the <strong>Favor pool in that Suit's Bank</strong> (which also powers your Influence!).
+        </p>
+
+        <div class="grid-6">
+          <div class="suit-card" style="border-color: var(--suit-order);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_order.png" alt="Order suit icon" />
+            <h4>Order</h4>
+            <p>Law, knights &amp; bastions</p>
+          </div>
+          <div class="suit-card" style="border-color: var(--suit-arcane);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_arcane.png" alt="Arcane suit icon" />
+            <h4>Arcane</h4>
+            <p>Sorcery, scholars &amp; secrets</p>
+          </div>
+          <div class="suit-card" style="border-color: var(--suit-discord);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_discord.png" alt="Discord suit icon" />
+            <h4>Discord</h4>
+            <p>Intrigue, rebels &amp; taverns</p>
+          </div>
+          <div class="suit-card" style="border-color: var(--suit-hearth);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_hearth.png" alt="Hearth suit icon" />
+            <h4>Hearth</h4>
+            <p>Feasts, craft &amp; community</p>
+          </div>
+          <div class="suit-card" style="border-color: var(--suit-beast);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_beast.png" alt="Beast suit icon" />
+            <h4>Beast</h4>
+            <p>Wild woods, fae &amp; beasts</p>
+          </div>
+          <div class="suit-card" style="border-color: var(--suit-nomad);">
+            <img src="./kyle-ferrin-art/pocket-guide/suit_nomad.png" alt="Nomad suit icon" />
+            <h4>Nomad</h4>
+            <p>Travelers, caravans &amp; kin</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: YOUR TURN (WAKE -> ACT -> REST) -->
+    <section id="your-turn" class="band band-parchment band-turn">
+      <div class="container">
+        <p class="eyebrow eyebrow-crimson">CHAPTER III · THE CORE LOOP</p>
+        <h2 class="section-title">YOUR TURN: WAKE → ACT → REST</h2>
+        <p class="section-lead">
+          Turns flow clockwise and follow three simple beats. Most of your turn is spent in <strong>Act</strong>, choosing whatever actions fit your story.
+        </p>
+
+        <div class="grid-3">
+          <article class="card-parchment turn-step">
+            <span class="step-num">1 · WAKE</span>
+            <h3 class="card-title">Check for Victory</h3>
+            <p class="card-text">
+              If you hold the Oathkeeper/Usurper title or a fulfilled Vision at the start of your turn, you may win right here! Otherwise, trigger any start-of-turn powers.
+            </p>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/vision_conquest_nf.webp" data-lightbox-title="Vision of Conquest (Oath: New Foundations)">
+              <img src="./kyle-ferrin-art/buried-giant/vision_conquest_nf.webp" style="height:auto; object-fit:cover;" alt="Official Vision of Conquest horizontal card" />
+            </div>
+          </article>
+
+          <article class="card-parchment turn-step">
+            <span class="step-num">2 · ACT</span>
+            <h3 class="card-title">Spend Supply for Actions</h3>
+            <ul class="action-list">
+              <li><strong>Search:</strong> Draw cards &amp; play to a Site or as an Advisor.</li>
+              <li><strong>Muster:</strong> Recruit new Warbands.</li>
+              <li><strong>Trade:</strong> Gain Favor or Secrets from matching suits.</li>
+              <li><strong>Recover:</strong> Claim Relics or Banners at your site.</li>
+              <li><strong>Travel:</strong> Move your pawn across the realm.</li>
+              <li><strong>Campaign:</strong> Challenge a rival for sites or items.</li>
+              <li><strong>Forge:</strong> Craft new alliances &amp; cards.</li>
+              <li><strong>Minor Actions (Free!):</strong> Use card powers, move relics, or offer Citizenship.</li>
+            </ul>
+          </article>
+
+          <article class="card-parchment turn-step">
+            <span class="step-num">3 · REST</span>
+            <h3 class="card-title">Refresh &amp; Recover</h3>
+            <p class="card-text">
+              Refresh your <strong>Supply</strong> based on how many Warbands remain in reserve on your board, and take back your spent <strong>Secrets</strong> so you're ready for next turn.
+            </p>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/exile_full_supply.jpg" data-lightbox-title="Warband Reserve vs. Supply Track on Your Player Board">
+              <img src="./kyle-ferrin-art/pocket-guide/exile_full_supply.jpg" style="height:175px;" alt="Player board showing warband reserve along the top and Supply track at the bottom" />
+            </div>
+          </article>
+        </div>
+
+        <div class="callout-box">
+          <h4>Example Early-Game Turn</h4>
+          <p style="margin-bottom:10px; font-style:italic;">
+            Goal: Explore the world, place helpful Denizens onto sites, and build up resources for future turns.
+          </p>
+          <p style="margin-bottom:8px;">
+            <strong>1. Wake:</strong> You don't hold an Oath or Vision yet, so you move straight to your actions.
+          </p>
+          <p style="margin-bottom:8px;">
+            <strong>2. Act (Travel &amp; Search):</strong> Spend 1 Supply to <strong>Travel</strong> from the Hinterland to an unexplored Site in the Provinces, flipping it face-up. Then spend 2 Supply to <strong>Search</strong> the World Deck, drawing 3 cards and playing a helpful <em>Nomad</em> Denizen onto that Site to gain a Favor coin.
+          </p>
+          <p style="margin-bottom:8px;">
+            <strong>3. Act (Site Power):</strong> Use a Minor Action (0 Supply) to trigger that new Site's power or Trade with your matching Advisor to stock up on Secrets.
+          </p>
+          <p>
+            <strong>4. Rest:</strong> Return spent Secrets to your board and refresh your Supply based on how many Warbands remain in your reserve.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONFLICT & CAMPAIGNING -->
+    <section id="conflict" class="band band-dark band-conflict">
+      <div class="container">
+        <p class="eyebrow eyebrow-gold">CHAPTER IV · ARMIES WITH PURPOSE</p>
+        <h2 class="section-title">CONFLICT &amp; CAMPAIGNING</h2>
+        <p class="section-lead">
+          While fighting is an optional path rather than the only way to win, your armies are a versatile tool on the board: use them to claim sites with powerful Denizen cards, seize Relics from rivals, or force opponents to discard face-down Visions.
+        </p>
+
+        <div class="grid-2">
+          <article class="card-dark">
+            <span class="card-badge badge-gold">Protected from Dogpiling</span>
+            <h3 class="card-title">Once Per Objective, Per Turn</h3>
+            <p class="card-text">
+              A player can <strong>only campaign against each specific objective once per turn</strong>. Nobody gets relentlessly beaten up in a single turn—and launching a Campaign is always a risky, deliberate commitment of dice, Favor, and Warbands.
+            </p>
+            <p class="card-text">
+              When a Campaign happens, it's quick: declare your targets, roll Attack vs. Defense dice, optionally spend resources or sacrifice Warbands to bridge the gap, and claim your spoils.
+            </p>
+          </article>
+
+          <div class="photo-frame" data-lightbox-img="./kyle-ferrin-art/pocket-guide/combat_dice.jpg" data-lightbox-title="Attack (Orange) &amp; Defense (Blue) Dice">
+            <img src="./kyle-ferrin-art/pocket-guide/combat_dice.jpg" style="max-height:310px;" alt="Close-up of blue defense dice and orange attack dice on the Oath map" />
+            <div class="photo-caption">Attack (orange) &amp; Defense (blue) dice—a high-stakes tool for claiming sites, Relics, or disrupting hidden Visions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LEGACIES, FOUNDATIONS & WRITING HISTORY -->
+    <section id="legacies" class="band band-parchment band-legacies">
+      <div class="container">
+        <p class="eyebrow eyebrow-crimson">CHAPTER V · WHAT NEW FOUNDATIONS ADDS</p>
+        <h2 class="section-title">LEGACIES, FOUNDATIONS &amp; WRITING HISTORY</h2>
+        <p class="section-lead">
+          Even if you don't win today's game, you can <strong>set yourself up for a win in the next game</strong> by pursuing and keeping <strong>Legacies</strong> active. Everyone receives a new Legacy at the start of each game!
+        </p>
+
+        <div class="grid-2" style="margin-bottom:28px; align-items:center;">
+          <div class="callout-box" style="margin-top:0;">
+            <h4>History Is Written by the Victor</h4>
+            <p style="margin-bottom:10px;">
+              When a session ends, the winner records their version of what happened in <strong>The Chronicle</strong> (the campaign book) and <strong>names a new constellation in the stars</strong> for the whole table to see in every future game.
+            </p>
+            <p style="font-size:15px;">
+              Meanwhile, active <strong>Legacies</strong> carry your personal story and advantages forward into the next session.
+            </p>
+          </div>
+          <div class="card-parchment" style="padding:14px;">
+            <span class="card-badge badge-crimson">Example Legacy Card</span>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/secret_society_nf.webp" data-lightbox-title="Secret Society — Legacy Card (Oath: New Foundations)">
+              <img src="./kyle-ferrin-art/buried-giant/secret_society_nf.webp" style="height:auto; object-fit:cover;" alt="Secret Society Legacy card from Oath: New Foundations" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:28px;">
+          <div class="photo-frame" data-lightbox-img="./kyle-ferrin-art/oath_table_5897705.jpg" data-lightbox-title="The Oath Chronicle Book">
+            <img src="./kyle-ferrin-art/oath_table_5897705.jpg" style="height:220px;" alt="Leather Oath Chronicle Book on the map" />
+            <div class="photo-caption">The Chronicle Book — the winner's permanent record</div>
+          </div>
+          <div class="photo-frame" data-lightbox-img="./kyle-ferrin-art/bgg_oath_chronicle.jpg" data-lightbox-title="Inside the Chronicle Journal">
+            <img src="./kyle-ferrin-art/bgg_oath_chronicle.jpg" style="height:220px;" alt="The Oath Chronicle Journal open on a table" />
+            <div class="photo-caption">Recording each generation's story</div>
+          </div>
+          <div class="photo-frame wood-bg" data-lightbox-img="./kyle-ferrin-art/buried-giant/the_stars_nf.webp" data-lightbox-title="5. The Stars — Write in the Stars">
+            <img src="./kyle-ferrin-art/buried-giant/the_stars_nf.webp" style="height:220px; padding:8px; object-fit:contain;" alt="The Stars card instructing the winner to draw and name a constellation" />
+            <div class="photo-caption">The Stars — draw &amp; name a constellation</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Foundations: Both Sides of the Same World Rule</h3>
+        <p class="section-lead" style="margin-bottom:18px;">
+          Some Legacies don't just give you personal powers—they <strong>change the whole game</strong> for everyone using <strong>Foundations</strong> when setting up the next session. Here are both sides of <strong>Foundation IV</strong>:
+        </p>
+
+        <div class="foundation-pair">
+          <div class="foundation-card-wrap">
+            <img class="f-img" src="./kyle-ferrin-art/buried-giant/foundation_iv_ties_of_fellowship_nf.webp" alt="Standard gold side of Foundation IV: Ties of Fellowship" data-lightbox-img="./kyle-ferrin-art/buried-giant/foundation_iv_ties_of_fellowship_nf.webp" data-lightbox-title="Foundation IV: Ties of Fellowship (Gold / Standard Side)" />
+            <span class="f-cap">Standard Side (Gold) — Foundation IV: Ties of Fellowship</span>
+          </div>
+          <div class="flip-arrow" aria-hidden="true">⇄</div>
+          <div class="foundation-card-wrap">
+            <img class="f-img" src="./kyle-ferrin-art/buried-giant/foundation_iv_teeming_world_nf.webp" alt="Altered red side of Foundation IV: Teeming World" data-lightbox-img="./kyle-ferrin-art/buried-giant/foundation_iv_teeming_world_nf.webp" data-lightbox-title="Foundation IV: Teeming World (Red / Altered Side)" />
+            <span class="f-cap">Altered Side (Red) — Foundation IV: Teeming World</span>
+          </div>
+        </div>
+
+        <div class="callout-box">
+          <h4>Example Chronicle Entry (Written by the Victor)</h4>
+          <p style="font-style:italic;">
+            "For five rounds, the Chancellor's iron grip on the Cradle seemed unbreakable—until an Exile quietly slipped into the Provinces with the Oracular Pig and a face-down Vision. While the Imperial army marched to defend the Ancient City, the Exile revealed the <strong>Vision of Rebellion</strong> at dawn, rallied the People's Favor, and toppled the throne without a single sword drawn. Under the newly named constellation <strong>The Fox's Lantern</strong>, a new Chancellor rises."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: AT THE TABLE + ANNOTATED FULL-TABLE REFERENCE MAP -->
+    <section id="table-aids" class="band band-dark band-tableaid">
+      <div class="container">
+        <p class="eyebrow eyebrow-gold">CHAPTER VI · ZERO HOMEWORK &amp; FULL TABLE REFERENCE</p>
+        <h2 class="section-title">AT THE TABLE: NO MEMORIZATION REQUIRED</h2>
+        <p class="section-lead">
+          <strong>You do not have to memorize any of this now.</strong> This pocket guide is just to give you the lay of the land—everything you need during play is sitting right in front of you.
+        </p>
+
+        <div class="grid-3" style="margin-bottom:36px;">
+          <article class="card-dark">
+            <span class="card-badge badge-gold">1 · Personal Player Aid</span>
+            <h3 class="card-title">Every Action on Your Board</h3>
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/pocket-guide/player_aid.jpg" data-lightbox-title="Personal Wake / Act / Rest Player Aid">
+              <img src="./kyle-ferrin-art/pocket-guide/player_aid.jpg" alt="Close-up of the Wake, Act, and Rest player aid printed on the player board" />
+            </div>
+            <p class="card-text">
+              Each player gets their own <strong>Player Aid</strong> listing Wake, every Act option, Minor Actions, and Rest right at your fingertips.
+            </p>
+          </article>
+
+          <article class="card-dark">
+            <span class="card-badge badge-gold">2 · Self-Explaining Cards</span>
+            <h3 class="card-title">Rules Printed Right On Them</h3>
+            <div class="card-img-box tall" data-lightbox-img="./kyle-ferrin-art/buried-giant/the_sun_nf.webp" data-lightbox-title="Step-by-Step Rules Printed Right on the Card">
+              <img src="./kyle-ferrin-art/buried-giant/the_sun_nf.webp" alt="New Foundations card with step-by-step instructions printed directly on it" />
+            </div>
+            <p class="card-text">
+              Every Denizen, Relic, Foundation, Legacy, and Chronicle step has its exact rules <strong>written right on the card</strong>.
+            </p>
+          </article>
+
+          <article class="card-dark">
+            <span class="card-badge badge-gold">3 · Shared End-of-Game</span>
+            <h3 class="card-title">Chronicle Together</h3>
+            <div class="card-img-box tall" data-lightbox-img="./kyle-ferrin-art/buried-giant/the_world_nf.webp" data-lightbox-title="The World — End-of-Game Chronicle Card">
+              <img src="./kyle-ferrin-art/buried-giant/the_world_nf.webp" alt="The World Chronicle step card" />
+            </div>
+            <p class="card-text">
+              When a game wraps up, the whole table walks through the Chronicle steps together—shaping the world for the next adventure!
+            </p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">Putting It All Together: Annotated Table Map</h3>
+        <p class="section-lead" style="margin-bottom:16px;">
+          Now that you've seen each piece, here is that same table view with every key area labeled for quick reference:
+        </p>
+
+        <div class="annotated-wrap">
+          <img src="./kyle-ferrin-art/oath_on_table_full.jpg" alt="Annotated full Oath table layout" />
+          <span class="map-pin" style="left:14%; top:15%;" title="1. Cradle Region">1</span>
+          <span class="map-pin" style="left:40%; top:15%;" title="2. Provinces &amp; Hinterland">2</span>
+          <span class="map-pin" style="left:16%; top:28%;" title="3. Sites, Denizens &amp; Relics">3</span>
+          <span class="map-pin" style="left:21%; top:53%;" title="4. World Deck &amp; Relic Deck">4</span>
+          <span class="map-pin" style="left:53%; top:58%;" title="5. Suit / Faction Favor Banks">5</span>
+          <span class="map-pin" style="left:3%; top:36%;" title="6. Banners (Darkest Secret &amp; People's Favor)">6</span>
+          <span class="map-pin" style="left:3%; top:68%;" title="7. Oathkeeper &amp; Successor Card">7</span>
+          <span class="map-pin" style="left:20%; top:82%;" title="8. Chancellor Board &amp; Imperial Reliquary">8</span>
+          <span class="map-pin" style="left:93%; top:32%;" title="9. Exile / Citizen Boards, Pawns &amp; Armies">9</span>
+          <span class="map-pin" style="left:50%; top:38%;" title="10. Combat Dice">10</span>
+        </div>
+
+        <div class="map-legend">
+          <div class="legend-item"><span class="legend-num">1</span><span><strong>Cradle:</strong> The Imperial heartland where the Chancellor begins.</span></div>
+          <div class="legend-item"><span class="legend-num">2</span><span><strong>Provinces &amp; Hinterland:</strong> Outer regions—harder to travel, rich with sites.</span></div>
+          <div class="legend-item"><span class="legend-num">3</span><span><strong>Sites, Denizens &amp; Relics:</strong> Map locations holding cards and treasures.</span></div>
+          <div class="legend-item"><span class="legend-num">4</span><span><strong>World Deck &amp; Relic Deck:</strong> Where new Denizens and secret Visions are drawn.</span></div>
+          <div class="legend-item"><span class="legend-num">5</span><span><strong>Suit / Faction Banks:</strong> Favor gold pools for all six suits.</span></div>
+          <div class="legend-item"><span class="legend-num">6</span><span><strong>Contested Banners:</strong> The Darkest Secret &amp; People's Favor.</span></div>
+          <div class="legend-item"><span class="legend-num">7</span><span><strong>Oath / Successor Card:</strong> Active Chancellor &amp; Citizen win conditions.</span></div>
+          <div class="legend-item"><span class="legend-num">8</span><span><strong>Chancellor &amp; Reliquary:</strong> Reigning ruler's board and Imperial Relics.</span></div>
+          <div class="legend-item"><span class="legend-num">9</span><span><strong>Player Boards, Pawns &amp; Armies:</strong> Warband reserve, Supply track &amp; player aid.</span></div>
+          <div class="legend-item"><span class="legend-num">10</span><span><strong>Combat Dice:</strong> Attack (orange) and Defense (blue) dice used when campaigning.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-credits">
+        <em>Oath: Chronicles of Empire and Exile</em> and <em>Oath: New Foundations</em> are designed by Cole Wehrle, illustrated by Kyle Ferrin, and published by Leder Games &amp; Buried Giant Studios.
+      </p>
+      <div class="footer-sources">
+        <span><strong>Image Sources:</strong></span>
+        <a href="https://cards.buriedgiant.com/" target="_blank" rel="noopener noreferrer">Buried Giant Studios Card Library</a>
+        <a href="https://morethanmeeples.com.au/oath-chronicles-of-empire-and-exile-review/" target="_blank" rel="noopener noreferrer">More Than Meeples</a>
+        <a href="https://boardgamegeek.com/boardgame/291572/oath-chronicles-of-empire-and-exile" target="_blank" rel="noopener noreferrer">BoardGameGeek.com</a>
+        <a href="https://www.brdgmz.nl/oath/" target="_blank" rel="noopener noreferrer">BRDGMZ.nl</a>
+        <a href="https://github.com/Vagabottos/Oath.Vision" target="_blank" rel="noopener noreferrer">Oath.Vision (GitHub)</a>
+      </div>
+      <p class="footer-tag">OATH: NEW FOUNDATIONS · TRAVELER'S POCKET GUIDE</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-title" id="modal-title">Preview</h3>
+        <button type="button" class="modal-close" id="modal-close-btn">✕ CLOSE</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const modal = document.getElementById("media-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modalBody.replaceChildren();
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (ev) {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      for (const trigger of document.querySelectorAll("[data-lightbox-img]")) {
+        trigger.addEventListener("click", function () {
+          const src = trigger.getAttribute("data-lightbox-img");
+          const title = trigger.getAttribute("data-lightbox-title") || "Oath Artwork";
+          modalTitle.textContent = title;
+          modalBody.replaceChildren();
+          const img = document.createElement("img");
+          img.className = "modal-media-img";
+          img.src = src;
+          img.alt = title;
+          modalBody.appendChild(img);
+          modal.classList.add("open");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
