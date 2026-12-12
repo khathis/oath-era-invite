@@ -579,19 +579,22 @@
     /* Oath Intro Row with Oathkeeper & Successor Example */
     .oath-intro-row {
       display: grid;
-      grid-template-columns: 1.45fr 0.55fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
       align-items: center;
       margin-bottom: 22px;
-      padding: 18px 22px;
+      padding: 24px;
       background: var(--bg-parchment);
       border: 1.5px solid var(--border-gold);
       border-radius: var(--radius-md);
     }
     .oath-intro-row p {
-      margin: 0;
+      margin: 0 0 12px;
       font-size: 18px;
       color: var(--text-ink-muted);
+    }
+    .oath-intro-row p:last-child {
+      margin-bottom: 0;
     }
     .oath-intro-row strong {
       color: var(--text-ink);
@@ -600,11 +603,11 @@
     /* Horizontal Vision Card Component */
     .vision-panel {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
       align-items: center;
       margin-top: 24px;
-      padding: 22px;
+      padding: 24px;
       border-radius: var(--radius-md);
       background: var(--bg-parchment);
       border: 2px solid var(--border-gold);
@@ -1200,11 +1203,18 @@
 
         <h3 class="sub-heading">The Four Oaths, Successor &amp; Visions</h3>
         <div class="oath-intro-row">
-          <p>
-            Each game has one active <strong>Oath / Successor card</strong> on the table. The <strong>Chancellor</strong> tries to defend the top half (the Oath); <strong>Citizens</strong>, if there are any, can steal the win by fulfilling the bottom half (the Successor goal); and <strong>Exiles</strong> can either seize that Oath or <strong>have a Vision</strong> by drawing one from the World Deck.
-          </p>
+          <div>
+            <p>
+              Each game has one active <strong>Oath / Successor card</strong> on the table, splitting victory into two halves:
+            </p>
+            <p>
+              • <strong>The Chancellor</strong> tries to defend the top half (the <strong>Oath</strong>) until the game ends.<br />
+              • <strong>Citizens</strong>, if there are any, can steal the win by fulfilling the bottom half (the <strong>Successor</strong> goal).<br />
+              • <strong>Exiles</strong> can either seize that Oath for themselves or <strong>have a Vision</strong> by drawing one from the World Deck.
+            </p>
+          </div>
           <div class="card-img-box wood-bg" data-lightbox-img="./kyle-ferrin-art/buried-giant/oath_supremacy_nf.webp" data-lightbox-title="Example: Oathkeeper of Supremacy &amp; Successor Card">
-            <img src="./kyle-ferrin-art/buried-giant/oath_supremacy_nf.webp" style="height:290px; padding:10px; object-fit:contain;" alt="Full Oathkeeper of Supremacy and Successor to the Chancellor card" />
+            <img src="./kyle-ferrin-art/buried-giant/oath_supremacy_nf.webp" style="height:260px; padding:10px; object-fit:contain;" alt="Full Oathkeeper of Supremacy and Successor to the Chancellor card" />
           </div>
         </div>
 
@@ -1256,7 +1266,11 @@
           </div>
 
           <div class="cardbacks-and-vision">
-            <div class="cardbacks-row">
+            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" data-lightbox-title="Vision of Rebellion (Oath: New Foundations)">
+              <img src="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" style="height:auto; object-fit:cover;" alt="Official Vision of Rebellion horizontal card" />
+            </div>
+
+            <div class="cardbacks-row" style="max-width: 260px;">
               <div class="cardback-item">
                 <img src="./kyle-ferrin-art/pocket-guide/cardback_world.png" alt="Normal World Deck card back" data-lightbox-img="./kyle-ferrin-art/pocket-guide/cardback_world.png" data-lightbox-title="Normal World Deck Card Back" />
                 <span>Normal Card Back</span>
@@ -1265,10 +1279,6 @@
                 <img src="./kyle-ferrin-art/pocket-guide/cardback_vision.png" alt="Vision card back" data-lightbox-img="./kyle-ferrin-art/pocket-guide/cardback_vision.png" data-lightbox-title="Vision Card Back (Distinct!)" />
                 <span>Vision Card Back</span>
               </div>
-            </div>
-
-            <div class="card-img-box" data-lightbox-img="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" data-lightbox-title="Vision of Rebellion (Oath: New Foundations)">
-              <img src="./kyle-ferrin-art/buried-giant/vision_rebellion_nf.webp" style="height:auto; object-fit:cover;" alt="Official Vision of Rebellion horizontal card" />
             </div>
           </div>
         </div>
